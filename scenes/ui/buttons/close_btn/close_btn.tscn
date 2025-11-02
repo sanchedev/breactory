@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bnlby7yewc0fw"]
+
+[ext_resource type="Texture2D" uid="uid://gpm88i15ilx4" path="res://assets/sprites/buttons/close_btn/normal.png" id="1_7ub4f"]
+[ext_resource type="Texture2D" uid="uid://5lqi616ftbpb" path="res://assets/sprites/buttons/close_btn/hover.png" id="2_gnxw2"]
+[ext_resource type="Script" uid="uid://dxk8mdrgh7bs7" path="res://scenes/ui/buttons/close_btn/close_btn.gd" id="3_gnxw2"]
+
+[node name="CloseBtn" type="TextureButton"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_7ub4f")
+texture_pressed = ExtResource("2_gnxw2")
+texture_hover = ExtResource("2_gnxw2")
+texture_disabled = ExtResource("1_7ub4f")
+texture_focused = ExtResource("1_7ub4f")
+script = ExtResource("3_gnxw2")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

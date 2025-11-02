@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://gf2nfjcrvboo"]
+
+[ext_resource type="Script" uid="uid://bj33cqotpsbfr" path="res://scenes/ingredients/ingredient_obj.gd" id="1_0pup8"]
+[ext_resource type="PackedScene" uid="uid://ckj41riwkragb" path="res://assets/ingredients/water/Water.glb" id="2_2cn4v"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vub1y"]
+height = 0.25
+radius = 0.25
+
+[node name="Water" type="CharacterBody3D"]
+collision_layer = 320
+collision_mask = 0
+script = ExtResource("1_0pup8")
+ingredient = 2
+metadata/_custom_type_script = "uid://bj33cqotpsbfr"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+shape = SubResource("CylinderShape3D_vub1y")
+
+[node name="blockbench_export" parent="." instance=ExtResource("2_2cn4v")]

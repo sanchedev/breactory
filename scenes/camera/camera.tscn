@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgbje24i5xmqe"]
+
+[ext_resource type="Script" uid="uid://dd87078byb07d" path="res://scenes/camera/camera.gd" id="1_xejhd"]
+
+[node name="Camera" type="Node3D"]
+script = ExtResource("1_xejhd")
+angle_in_deg = 60.0
+min_zoom = 2
+max_zoom = 10
+zoom_steps = 5
+camera_speed = 10.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.13917309, 0.990268, 0, -0.990268, 0.13917309, 0, 7, 1)
+current = true

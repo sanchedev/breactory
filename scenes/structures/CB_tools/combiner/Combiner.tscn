@@ -1,0 +1,93 @@
+[gd_scene load_steps=6 format=3 uid="uid://djia8gs6fsi2h"]
+
+[ext_resource type="Script" uid="uid://tfewpxfxlwdv" path="res://scenes/structures/CB_tools/combiner/combiner.gd" id="1_0lpnt"]
+[ext_resource type="PackedScene" uid="uid://bdb1jdk8pwwxj" path="res://assets/structures/cb_tools/combiner/Combiner.glb" id="1_wi5oc"]
+[ext_resource type="Script" uid="uid://lcti312imxwk" path="res://scenes/structures/CB_tools/combiner/in_mini_belt.gd" id="3_25xi6"]
+[ext_resource type="Script" uid="uid://deeuonpqmp24t" path="res://scenes/structures/CB_tools/combiner/out_mini_belt.gd" id="4_0lpnt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_66hy7"]
+size = Vector3(0.625, 0.25, 0.25)
+
+[node name="Combiner" type="Node3D"]
+script = ExtResource("1_0lpnt")
+
+[node name="blockbench_export" parent="." instance=ExtResource("1_wi5oc")]
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, 0.625)
+target_position = Vector3(0, 0.1, 0)
+collision_mask = 512
+
+[node name="MiniBeltBack" type="StaticBody3D" parent="." node_paths=PackedStringArray("out", "move_marker")]
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("3_25xi6")
+from = Vector3(0, 0.25, -0.5)
+to = Vector3(0, 0.25, 0)
+out = NodePath("../MiniBeltForward")
+move_marker = NodePath("Marker3D2")
+metadata/_custom_type_script = "uid://bp8htnhs6f5ew"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="MiniBeltBack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -0.375)
+shape = SubResource("BoxShape3D_66hy7")
+
+[node name="Marker3D2" type="Marker3D" parent="MiniBeltBack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.25)
+
+[node name="MiniBeltLeft" type="StaticBody3D" parent="." node_paths=PackedStringArray("out", "move_marker")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("3_25xi6")
+from = Vector3(0, 0.25, -0.5)
+to = Vector3(0, 0.25, 0)
+out = NodePath("../MiniBeltForward")
+move_marker = NodePath("Marker3D2")
+metadata/_custom_type_script = "uid://bp8htnhs6f5ew"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="MiniBeltLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -0.375)
+shape = SubResource("BoxShape3D_66hy7")
+
+[node name="Marker3D2" type="Marker3D" parent="MiniBeltLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.25)
+
+[node name="MiniBeltRight" type="StaticBody3D" parent="." node_paths=PackedStringArray("out", "move_marker")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("3_25xi6")
+from = Vector3(0, 0.25, -0.5)
+to = Vector3(0, 0.25, 0)
+out = NodePath("../MiniBeltForward")
+move_marker = NodePath("Marker3D2")
+metadata/_custom_type_script = "uid://bp8htnhs6f5ew"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="MiniBeltRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -0.375)
+shape = SubResource("BoxShape3D_66hy7")
+
+[node name="Marker3D2" type="Marker3D" parent="MiniBeltRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.25)
+
+[node name="MiniBeltForward" type="StaticBody3D" parent="." node_paths=PackedStringArray("animation_player", "ray_cast", "move_marker")]
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("4_0lpnt")
+animation_player = NodePath("../blockbench_export/AnimationPlayer")
+animation_name = "move"
+from = Vector3(0, 0.25, 0)
+to = Vector3(0, 0.25, 0.5)
+ray_cast = NodePath("../RayCast3D")
+move_marker = NodePath("Marker3D2")
+metadata/_custom_type_script = "uid://bp8htnhs6f5ew"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="MiniBeltForward"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0.375)
+shape = SubResource("BoxShape3D_66hy7")
+
+[node name="Marker3D2" type="Marker3D" parent="MiniBeltForward"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.25)
+
+[editable path="blockbench_export"]

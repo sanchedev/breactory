@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="Slot" load_steps=2 format=3 uid="uid://5ehn5svmub57"]
+
+[ext_resource type="Script" uid="uid://mr8r3th6efoi" path="res://scenes/res/slot/slot.gd" id="1_gtmdw"]
+
+[resource]
+script = ExtResource("1_gtmdw")

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://0vpnqkp5vipq"]
+
+[ext_resource type="Script" uid="uid://bj33cqotpsbfr" path="res://scenes/ingredients/ingredient_obj.gd" id="1_68buu"]
+[ext_resource type="PackedScene" uid="uid://cqgnmrqqu3w1y" path="res://assets/ingredients/flour/Flour.glb" id="2_u7e3n"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0j8hc"]
+height = 0.25
+radius = 0.25
+
+[node name="Flour" type="CharacterBody3D"]
+collision_layer = 320
+collision_mask = 0
+script = ExtResource("1_68buu")
+ingredient = 1
+
+[node name="blockbench_export2" parent="." instance=ExtResource("2_u7e3n")]
+transform = Transform3D(-1.25, 0, 1.8874475e-07, 0, 1.25, 0, -1.8874475e-07, 0, -1.25, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+shape = SubResource("CylinderShape3D_0j8hc")

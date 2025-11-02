@@ -1,0 +1,93 @@
+[gd_scene load_steps=13 format=3 uid="uid://w0ye3aqghdy"]
+
+[ext_resource type="PackedScene" uid="uid://bq7xx7e1chst0" path="res://scenes/ui/main/main.tscn" id="1_ykrsh"]
+[ext_resource type="PackedScene" uid="uid://d0l1y6vbjj7ua" path="res://scenes/structures/CB/conveyor_belt.tscn" id="2_8uh7m"]
+[ext_resource type="Script" uid="uid://nojjv7v4tgvj" path="res://scripts/player_info.gd" id="2_g14j6"]
+[ext_resource type="PackedScene" uid="uid://bgbje24i5xmqe" path="res://scenes/camera/camera.tscn" id="3_6uqi0"]
+[ext_resource type="PackedScene" uid="uid://djia8gs6fsi2h" path="res://scenes/structures/CB_tools/combiner/Combiner.tscn" id="3_ppyta"]
+[ext_resource type="PackedScene" uid="uid://ba5kskkxi3p1t" path="res://scenes/structures/Silo/Silo.tscn" id="4_ppyta"]
+[ext_resource type="PackedScene" uid="uid://cyinn5mmclwc3" path="res://scenes/structures/dough_mixer/dough_mixer.tscn" id="7_vbegm"]
+[ext_resource type="PackedScene" uid="uid://dem60hgmvs5jb" path="res://scenes/structures/oven/oven.tscn" id="8_ehkex"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8uh7m"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_6uqi0"]
+sky_material = SubResource("ProceduralSkyMaterial_8uh7m")
+
+[sub_resource type="Environment" id="Environment_ppyta"]
+background_mode = 2
+sky = SubResource("Sky_6uqi0")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.25
+reflected_light_source = 1
+tonemap_mode = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mf4mk"]
+size = Vector2(10, 10)
+
+[node name="Test" type="Node3D"]
+
+[node name="PlayerInfo" type="Node" parent="."]
+script = ExtResource("2_g14j6")
+metadata/_custom_type_script = "uid://nojjv7v4tgvj"
+
+[node name="Main" parent="." instance=ExtResource("1_ykrsh")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ppyta")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_mode = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_mf4mk")
+
+[node name="Camera" parent="." instance=ExtResource("3_6uqi0")]
+
+[node name="ConveyotBelt6" parent="." instance=ExtResource("2_8uh7m")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1, 0, 1)
+from_direction = 0
+to_direction = 1
+
+[node name="ConveyotBelt7" parent="." instance=ExtResource("2_8uh7m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -1)
+from_direction = 0
+to_direction = 3
+
+[node name="ConveyotBelt8" parent="." instance=ExtResource("2_8uh7m")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 0, -1)
+from_direction = 3
+to_direction = 0
+
+[node name="ConveyotBelt9" parent="." instance=ExtResource("2_8uh7m")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, -2)
+from_direction = 0
+to_direction = 1
+
+[node name="ConveyotBelt4" parent="." instance=ExtResource("2_8uh7m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, 1)
+from_direction = 0
+to_direction = 3
+
+[node name="Silo" parent="." instance=ExtResource("4_ppyta")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 0, 2)
+
+[node name="Silo4" parent="." instance=ExtResource("4_ppyta")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2)
+
+[node name="Silo2" parent="." instance=ExtResource("4_ppyta")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 0, 2)
+
+[node name="Combiner" parent="." instance=ExtResource("3_ppyta")]
+transform = Transform3D(-1, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -1, 0, 0, 1)
+
+[node name="DoughMixer" parent="." instance=ExtResource("7_vbegm")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Oven" parent="." instance=ExtResource("8_ehkex")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, -1)

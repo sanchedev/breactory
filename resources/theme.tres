@@ -1,0 +1,59 @@
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://pmn1brevec24"]
+
+[ext_resource type="FontFile" uid="uid://cdnwsflg3b15e" path="res://assets/fonts/LilitaOne-Regular.ttf" id="1_7ct1h"]
+[ext_resource type="FontFile" uid="uid://kgq1013addty" path="res://assets/fonts/OpenSans-VariableFont_wdth,wght.ttf" id="1_d4nwg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ct1h"]
+bg_color = Color(0.95686275, 0.95686275, 0.9607843, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_886mr"]
+bg_color = Color(0.89411765, 0.89411765, 0.90588236, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b751m"]
+bg_color = Color(0.44313726, 0.44313726, 0.47843137, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_owntx"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.15294118, 0.15294118, 0.16470589, 0.7529412)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[resource]
+Background/base_type = &"PanelContainer"
+Background/styles/panel = SubResource("StyleBoxFlat_7ct1h")
+BackgroundSecondary/base_type = &"PanelContainer"
+BackgroundSecondary/styles/panel = SubResource("StyleBoxFlat_886mr")
+BackgroundTertiary/base_type = &"PanelContainer"
+BackgroundTertiary/styles/panel = SubResource("StyleBoxFlat_b751m")
+HeaderLarge/base_type = &"Label"
+HeaderLarge/colors/font_color = Color(0, 0, 0, 1)
+HeaderLarge/font_sizes/font_size = 28
+HeaderLarge/fonts/font = ExtResource("1_7ct1h")
+HeaderMedium/colors/font_color = Color(0, 0, 0, 1)
+HeaderMedium/font_sizes/font_size = 16
+HeaderMedium/fonts/font = ExtResource("1_7ct1h")
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("1_d4nwg")
+TooltipLabel/colors/font_color = Color(1, 1, 1, 1)
+TooltipLabel/fonts/font = ExtResource("1_d4nwg")
+TooltipPanel/colors/title_color = Color(1, 1, 1, 1)
+TooltipPanel/fonts/title_font = ExtResource("1_d4nwg")
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_owntx")

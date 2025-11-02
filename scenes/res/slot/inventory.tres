@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="Inventory" load_steps=2 format=3 uid="uid://e27fpbsq21hi"]
+
+[ext_resource type="Script" uid="uid://bs6ritn1v6ve0" path="res://scenes/res/slot/inventory.gd" id="1_4hm3r"]
+
+[resource]
+script = ExtResource("1_4hm3r")

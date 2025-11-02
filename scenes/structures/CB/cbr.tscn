@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsjgo1hqi3dfd"]
+
+[ext_resource type="Script" uid="uid://pu0wq2t4yvy7" path="res://scenes/structures/CB/right.gd" id="1_v0v7c"]
+[ext_resource type="PackedScene" uid="uid://8srtt23u2v8s" path="res://assets/structures/conveyor_belt/ConveyorBeltRight.glb" id="2_q02yd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wdfk8"]
+size = Vector3(0.8125, 0.25, 0.8125)
+
+[node name="CBRight" type="Node3D"]
+
+[node name="blockbench_export2" parent="." instance=ExtResource("2_q02yd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="wheel1" parent="blockbench_export2" index="3"]
+transform = Transform3D(1, 0, 0, 0, 0.9845409, 0.17515503, 0, -0.17515503, 0.9845409, 0.09375, 0.125, -0.375)
+
+[node name="wheel2" parent="blockbench_export2" index="4"]
+transform = Transform3D(1, 0, 0, 0, 0.9845409, 0.17515503, 0, -0.17515503, 0.9845409, 0.25, 0.125, -0.125)
+
+[node name="wheel3" parent="blockbench_export2" index="5"]
+transform = Transform3D(1, 0, 0, 0, 0.9845409, 0.17515503, 0, -0.17515503, 0.9845409, 0.375, 0.125, 0.125)
+
+[node name="wheel4" parent="blockbench_export2" index="6"]
+transform = Transform3D(0.9845409, 0.17515503, 0, -0.17515503, 0.9845409, 0, 0, 0, 1, -0.375, 0.125, 0.0625)
+
+[node name="wheel5" parent="blockbench_export2" index="7"]
+transform = Transform3D(0.9845409, 0.17515503, 0, -0.17515503, 0.9845409, 0, 0, 0, 1, -0.125, 0.125, 0.125)
+
+[node name="wheel6" parent="blockbench_export2" index="8"]
+transform = Transform3D(0.9845409, 0.17515503, 0, -0.17515503, 0.9845409, 0, 0, 0, 1, 0.125, 0.125, 0.25)
+
+[node name="Marker3D" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.25, 0.5)
+
+[node name="MiniBelt" type="StaticBody3D" parent="." node_paths=PackedStringArray("animation_player", "ray_cast", "move_marker")]
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("1_v0v7c")
+animation_player = NodePath("../blockbench_export2/AnimationPlayer")
+animation_name = "move"
+ray_cast = NodePath("../RayCast3D")
+move_marker = NodePath("../Marker3D")
+metadata/_custom_type_script = "uid://bp8htnhs6f5ew"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="MiniBelt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09375, 0.125, 0.09375)
+shape = SubResource("BoxShape3D_wdfk8")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, 0.625)
+target_position = Vector3(0, 0.1, 0)
+collision_mask = 512
+
+[editable path="blockbench_export2"]

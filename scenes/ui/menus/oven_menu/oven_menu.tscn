@@ -1,0 +1,122 @@
+[gd_scene load_steps=10 format=3 uid="uid://oma5uirj1pnb"]
+
+[ext_resource type="Script" uid="uid://4clilyvp1qaf" path="res://scenes/ui/menus/oven_menu/oven_menu.gd" id="1_a7nsw"]
+[ext_resource type="Texture2D" uid="uid://bc7kckysko2qc" path="res://assets/sprites/slot_empty.png" id="2_sdqe3"]
+[ext_resource type="PackedScene" uid="uid://cs872v52ud6is" path="res://scenes/ui/slot/slot.tscn" id="3_i2ufu"]
+[ext_resource type="Texture2D" uid="uid://bvkcg1n0tl4ub" path="res://assets/sprites/arrows/right.png" id="4_r01bd"]
+[ext_resource type="PackedScene" uid="uid://bnlby7yewc0fw" path="res://scenes/ui/buttons/close_btn/close_btn.tscn" id="5_q5thg"]
+
+[sub_resource type="Gradient" id="Gradient_nhr2h"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.5099602)
+colors = PackedColorArray(0.44313726, 0.44313726, 0.47843137, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yn2jg"]
+gradient = SubResource("Gradient_nhr2h")
+width = 352
+height = 32
+
+[sub_resource type="Gradient" id="Gradient_1wfa3"]
+offsets = PackedFloat32Array(0.6055777)
+colors = PackedColorArray(0.15294118, 0.15294118, 0.16470589, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xo35f"]
+gradient = SubResource("Gradient_1wfa3")
+width = 352
+height = 32
+
+[node name="DoughMixerMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a7nsw")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Background"
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "OVEN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_sdqe3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Slot" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" instance=ExtResource("3_i2ufu")]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer"]
+modulate = Color(0.44313726, 0.44313726, 0.47843137, 1)
+layout_mode = 2
+texture = ExtResource("4_r01bd")
+
+[node name="Slot3" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" instance=ExtResource("3_i2ufu")]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_sdqe3")
+
+[node name="TimeBar" type="TextureProgressBar" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+step = 0.05
+texture_under = SubResource("GradientTexture2D_yn2jg")
+texture_progress = SubResource("GradientTexture2D_xo35f")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/TimeBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseBtn" parent="." instance=ExtResource("5_q5thg")]
+layout_mode = 1
+offset_left = 192.0
+offset_top = -204.0
+offset_right = 224.0
+offset_bottom = -172.0

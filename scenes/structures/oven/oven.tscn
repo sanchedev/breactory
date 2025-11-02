@@ -1,0 +1,75 @@
+[gd_scene load_steps=7 format=3 uid="uid://dem60hgmvs5jb"]
+
+[ext_resource type="PackedScene" uid="uid://bcf0qeo2hpj3a" path="res://assets/structures/oven/Oven.glb" id="1_6nuny"]
+[ext_resource type="Script" uid="uid://chjbr6bgtp1c7" path="res://scenes/structures/oven/oven.gd" id="1_ev22s"]
+[ext_resource type="Script" uid="uid://uqflfv7845kf" path="res://scenes/structures/oven/mini_belt_in.gd" id="2_jk7ht"]
+[ext_resource type="Script" uid="uid://ccc814ss6tfup" path="res://scenes/structures/oven/mini_belt_out.gd" id="3_ev22s"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ev22s"]
+height = 1.125
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lcmni"]
+size = Vector3(0.63, 0.315, 0.25)
+
+[node name="Oven" type="Area3D" node_paths=PackedStringArray("mini_belt_out", "timer")]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("1_ev22s")
+mini_belt_out = NodePath("MiniBeltOut")
+timer = NodePath("Timer")
+
+[node name="blockbench_export" parent="." instance=ExtResource("1_6nuny")]
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, 0.625)
+target_position = Vector3(0, 0.1, 0)
+collision_mask = 512
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4375, 0)
+shape = SubResource("CapsuleShape3D_ev22s")
+
+[node name="MiniBeltIn" type="StaticBody3D" parent="." node_paths=PackedStringArray("oven", "move_marker")]
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("2_jk7ht")
+oven = NodePath("..")
+move_marker = NodePath("Marker3D")
+metadata/_custom_type_script = "uid://bp8htnhs6f5ew"
+
+[node name="Marker3D" type="Marker3D" parent="MiniBeltIn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MiniBeltIn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15349999, -0.37399995)
+shape = SubResource("BoxShape3D_lcmni")
+
+[node name="MiniBeltOut" type="StaticBody3D" parent="." node_paths=PackedStringArray("animation_player", "ray_cast", "move_marker")]
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("3_ev22s")
+animation_player = NodePath("../blockbench_export/AnimationPlayer")
+animation_name = "move"
+ray_cast = NodePath("../RayCast3D")
+move_marker = NodePath("Marker3D")
+metadata/_custom_type_script = "uid://bp8htnhs6f5ew"
+
+[node name="Marker3D" type="Marker3D" parent="MiniBeltOut"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MiniBeltOut"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.153, 0.375)
+shape = SubResource("BoxShape3D_lcmni")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+light_color = Color(1, 0.77254903, 0.44705883, 1)
+omni_range = 0.75
+omni_attenuation = 2.5
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[editable path="blockbench_export"]

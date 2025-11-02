@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://bq7xx7e1chst0"]
+
+[ext_resource type="Script" uid="uid://bvj560l2m8e2f" path="res://scenes/ui/main/main.gd" id="1_3lgjr"]
+[ext_resource type="PackedScene" uid="uid://loh5uhnwljnh" path="res://scenes/ui/details/money_counter/money_counter.tscn" id="2_kabir"]
+
+[node name="Main" type="CanvasLayer"]
+script = ExtResource("1_3lgjr")
+
+[node name="MainControl" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MoneyCounter" parent="." instance=ExtResource("2_kabir")]
+offset_left = -16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 16.0

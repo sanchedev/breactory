@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://d0l1y6vbjj7ua"]
+
+[ext_resource type="Script" uid="uid://bxece3lw4tw65" path="res://scenes/structures/CB/conveyor_belt.gd" id="1_lc8l6"]
+[ext_resource type="PackedScene" uid="uid://dxl3ua3eeldu0" path="res://scenes/structures/CB/cbf.tscn" id="2_smcvv"]
+[ext_resource type="PackedScene" uid="uid://cj2rpxfgjwpm2" path="res://scenes/structures/CB/cbl.tscn" id="3_3wjcy"]
+[ext_resource type="PackedScene" uid="uid://dsjgo1hqi3dfd" path="res://scenes/structures/CB/cbr.tscn" id="4_0f0li"]
+
+[node name="ConveyotBelt" type="Node3D" node_paths=PackedStringArray("bruh")]
+script = ExtResource("1_lc8l6")
+Forward = ExtResource("2_smcvv")
+Left = ExtResource("3_3wjcy")
+Right = ExtResource("4_0f0li")
+bruh = NodePath("Bruh")
+
+[node name="Node" type="Node3D" parent="."]
+
+[node name="RayCast3D" type="RayCast3D" parent="Node"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, 0.625)
+target_position = Vector3(0, 0.1, 0)
+collision_mask = 512
+
+[node name="Bruh" type="Node3D" parent="."]
